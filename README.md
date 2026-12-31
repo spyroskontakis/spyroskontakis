@@ -8,7 +8,7 @@
     srcset="./assets/profile-light.svg"
   />
   <img
-    alt="ASCII portrait and terminal profile for Spyros Kontakis"
+    alt="Spyros Kontakis - software engineering profile"
     src="./assets/profile-light.svg"
     width="100%"
   />
