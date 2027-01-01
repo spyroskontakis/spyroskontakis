@@ -9,21 +9,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
 CARD_WIDTH = 900
-CARD_HEIGHT = 740
-INNER_MARGIN = 14
-TEXT_X = 50
+NARROW_WIDTH = 436
+INNER_MARGIN = 10
+TEXT_X = 32
 
 FONT_STACK = (
     'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, '
     '"Liberation Mono", monospace'
 )
-LABEL_FONT_SIZE = 20.5
-BODY_FONT_SIZE = 22
-HEADING_FONT_SIZE = 23.5
-BODY_LINE_HEIGHT = 1.545
-LABEL_SEPARATOR_X = 142
-VALUE_X = 170
-PANEL_TOP = 60
+BODY_FONT_SIZE = 14.5
+HEADING_FONT_SIZE = 16
+LABEL_SEPARATOR_X = 101
+VALUE_X = 118
+PANEL_TOP = 40
 
 
 @dataclass(frozen=True)
@@ -66,28 +64,27 @@ THEMES = (
 
 
 PANEL_ITEMS = (
-    ("prompt", "$ whoami", "", 46),
-    ("entry", "role", "Software Engineer", 34),
-    ("entry", "interests", "Machine Learning, Data Analysis,", 34),
-    ("continuation", "", "Software Technology, Operating Systems, Security", 52),
-    ("section", "technical", "", 46),
-    ("entry", "code", "Python, SQL, C, C++, Java", 34),
-    ("entry", "tools", "Pandas, Jupyter, Anaconda, NetworkX", 52),
-    ("academic", "academic", "", 46),
-    ("entry", "degree", "Computer Science Engineering & Informatics", 34),
-    ("entry", "university", "University of Ioannina", 34),
-    ("entry", "thesis", "Hallucination Detection in Large Language Models", 34),
-    ("entry", "benchmarks", "SHROOM, SemEval", 52),
-    ("section", "languages", "", 46),
-    ("entry", "spoken", "Greek (Native), English (B2), French (A2)", 52),
-    ("section", "web", "", 46),
+    ("prompt", "$ whoami", "", 28),
+    ("entry", "role", "Software Engineer", 23),
+    ("entry", "interests", "Machine Learning, Data Analysis,\nSoftware Technology,\nOperating Systems, Security", 35),
+    ("section", "technical", "", 28),
+    ("entry", "code", "Python, SQL, C, C++, Java", 23),
+    ("entry", "tools", "Pandas, Jupyter,\nAnaconda, NetworkX", 35),
+    ("academic", "academic", "", 28),
+    ("entry", "degree", "Computer Science Engineering\n& Informatics", 23),
+    ("entry", "university", "University of Ioannina", 23),
+    ("entry", "thesis", "Hallucination Detection\nin Large Language Models", 23),
+    ("entry", "benchmarks", "SHROOM, SemEval", 35),
+    ("section", "languages", "", 28),
+    ("entry", "spoken", "Greek (Native), English (B2),\nFrench (A2)", 35),
+    ("section", "web", "", 28),
     ("entry", "portfolio", "spyroskontakis.github.io", 0),
 )
 
 
-def panel_markup() -> str:
+def panel_markup(narrow: bool) -> tuple[str, int]:
     lines: list[str] = []
-    y = PANEL_TOP
+    y = 30 if narrow else PANEL_TOP
     for kind, label, value, advance in PANEL_ITEMS:
         if kind == "prompt":
             lines.append(f'      <text class="heading prompt" x="0" y="{y}">{label}</text>')
@@ -96,38 +93,41 @@ def panel_markup() -> str:
             lines.append(
                 f'      <text class="{class_name}" x="0" y="{y}">&gt; {label}</text>'
             )
-        elif kind == "continuation":
-            lines.append(f'      <text class="value" x="{VALUE_X}" y="{y}">{escape(value)}</text>')
         else:
-            lines.extend(
-                (
-                    f'      <text class="label" x="0" y="{y}">{label}</text>',
-                    f'      <text class="punctuation" x="{LABEL_SEPARATOR_X}" y="{y}">:</text>',
-                    f'      <text class="value" x="{VALUE_X}" y="{y}">{escape(value)}</text>',
-                )
-            )
+            lines.append(f'      <text class="label" x="0" y="{y}">{label}</text>')
+            lines.append(f'      <text class="punctuation" x="{LABEL_SEPARATOR_X}" y="{y}">:</text>')
+            # Use explicit line breaks on phones instead of shrinking the whole card.
+            parts = value.splitlines() if narrow else [value.replace("\n", " ")]
+            for index, part in enumerate(parts):
+                if index:
+                    y += 21
+                lines.append(f'      <text class="value" x="{VALUE_X}" y="{y}">{escape(part)}</text>')
         y += advance
-    return "\n".join(lines)
+    return "\n".join(lines), y
 
 
-def render_svg(theme: Theme) -> str:
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{CARD_WIDTH}" height="{CARD_HEIGHT}" viewBox="0 0 {CARD_WIDTH} {CARD_HEIGHT}" role="img" aria-labelledby="title desc">
+def render_svg(theme: Theme, narrow: bool = False) -> str:
+    markup, last_y = panel_markup(narrow)
+    width = NARROW_WIDTH if narrow else CARD_WIDTH
+    height = last_y + (20 if narrow else 28)
+    text_x = 18 if narrow else TEXT_X
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">
   <title id="title">Spyros Kontakis - terminal profile</title>
   <desc id="desc">Software engineering interests, technical skills, academic background, languages and portfolio.</desc>
   <style>
-    .panel text {{ font-family: {FONT_STACK}; font-size: {BODY_FONT_SIZE}px; line-height: {BODY_LINE_HEIGHT}; }}
+    .panel {{ font-family: {FONT_STACK}; font-size: {BODY_FONT_SIZE}px; }}
     .heading {{ font-size: {HEADING_FONT_SIZE}px; font-weight: 700; }}
     .prompt {{ fill: {theme.green}; }}
     .section {{ fill: {theme.blue}; }}
     .academic {{ fill: {theme.orange}; }}
-    .label, .punctuation {{ fill: {theme.secondary_text}; font-size: {LABEL_FONT_SIZE}px; }}
-    .value {{ fill: {theme.main_text}; font-weight: 600; }}
+    .label, .punctuation {{ fill: {theme.secondary_text}; }}
+    .value {{ fill: {theme.main_text}; font-weight: 500; }}
   </style>
-  <rect width="{CARD_WIDTH}" height="{CARD_HEIGHT}" rx="18" fill="{theme.background}"/>
-  <rect x="{INNER_MARGIN}" y="{INNER_MARGIN}" width="{CARD_WIDTH - 2 * INNER_MARGIN}" height="{CARD_HEIGHT - 2 * INNER_MARGIN}" rx="14" fill="{theme.surface}"/>
-  <rect x="1" y="1" width="{CARD_WIDTH - 2}" height="{CARD_HEIGHT - 2}" rx="17" fill="none" stroke="{theme.border}" stroke-width="2"/>
-  <g class="panel" transform="translate({TEXT_X} 0)">
-{panel_markup()}
+  <rect width="{width}" height="{height}" rx="12" fill="{theme.background}"/>
+  <rect x="{INNER_MARGIN}" y="{INNER_MARGIN}" width="{width - 2 * INNER_MARGIN}" height="{height - 2 * INNER_MARGIN}" rx="8" fill="{theme.surface}"/>
+  <rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="11" fill="none" stroke="{theme.border}" stroke-width="1"/>
+  <g class="panel" transform="translate({text_x} 0)">
+{markup}
   </g>
 </svg>
 '''
@@ -136,13 +136,14 @@ def render_svg(theme: Theme) -> str:
 def render_all(check: bool = False) -> None:
     stale: list[Path] = []
     for theme in THEMES:
-        output = ASSETS / f"profile-{theme.name}.svg"
-        rendered = render_svg(theme)
-        if check:
-            if not output.exists() or output.read_text(encoding="utf-8") != rendered:
-                stale.append(output)
-        else:
-            output.write_text(rendered, encoding="utf-8", newline="\n")
+        for narrow, suffix in ((False, ""), (True, "-narrow")):
+            output = ASSETS / f"profile-{theme.name}{suffix}.svg"
+            rendered = render_svg(theme, narrow=narrow)
+            if check:
+                if not output.exists() or output.read_text(encoding="utf-8") != rendered:
+                    stale.append(output)
+            else:
+                output.write_text(rendered, encoding="utf-8", newline="\n")
     if stale:
         names = ", ".join(path.name for path in stale)
         raise SystemExit(f"Generated profile assets are stale: {names}")

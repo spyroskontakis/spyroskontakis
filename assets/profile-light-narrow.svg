@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="436" height="571" viewBox="0 0 436 571" role="img" aria-labelledby="title desc">
+  <title id="title">Spyros Kontakis - terminal profile</title>
+  <desc id="desc">Software engineering interests, technical skills, academic background, languages and portfolio.</desc>
+  <style>
+    .panel { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 14.5px; }
+    .heading { font-size: 16px; font-weight: 700; }
+    .prompt { fill: #1a7f37; }
+    .section { fill: #0969da; }
+    .academic { fill: #9a6700; }
+    .label, .punctuation { fill: #57606a; }
+    .value { fill: #1f2328; font-weight: 500; }
+  </style>
+  <rect width="436" height="571" rx="12" fill="#ffffff"/>
+  <rect x="10" y="10" width="416" height="551" rx="8" fill="#ffffff"/>
+  <rect x="1" y="1" width="434" height="569" rx="11" fill="none" stroke="#d0d7de" stroke-width="1"/>
+  <g class="panel" transform="translate(18 0)">
+      <text class="heading prompt" x="0" y="30">$ whoami</text>
+      <text class="label" x="0" y="58">role</text>
+      <text class="punctuation" x="101" y="58">:</text>
+      <text class="value" x="118" y="58">Software Engineer</text>
+      <text class="label" x="0" y="81">interests</text>
+      <text class="punctuation" x="101" y="81">:</text>
+      <text class="value" x="118" y="81">Machine Learning, Data Analysis,</text>
+      <text class="value" x="118" y="102">Software Technology,</text>
+      <text class="value" x="118" y="123">Operating Systems, Security</text>
+      <text class="heading section" x="0" y="158">&gt; technical</text>
+      <text class="label" x="0" y="186">code</text>
+      <text class="punctuation" x="101" y="186">:</text>
+      <text class="value" x="118" y="186">Python, SQL, C, C++, Java</text>
+      <text class="label" x="0" y="209">tools</text>
+      <text class="punctuation" x="101" y="209">:</text>
+      <text class="value" x="118" y="209">Pandas, Jupyter,</text>
+      <text class="value" x="118" y="230">Anaconda, NetworkX</text>
+      <text class="heading academic" x="0" y="265">&gt; academic</text>
+      <text class="label" x="0" y="293">degree</text>
+      <text class="punctuation" x="101" y="293">:</text>
+      <text class="value" x="118" y="293">Computer Science Engineering</text>
+      <text class="value" x="118" y="314">&amp; Informatics</text>
+      <text class="label" x="0" y="337">university</text>
+      <text class="punctuation" x="101" y="337">:</text>
+      <text class="value" x="118" y="337">University of Ioannina</text>
+      <text class="label" x="0" y="360">thesis</text>
+      <text class="punctuation" x="101" y="360">:</text>
+      <text class="value" x="118" y="360">Hallucination Detection</text>
+      <text class="value" x="118" y="381">in Large Language Models</text>
+      <text class="label" x="0" y="404">benchmarks</text>
+      <text class="punctuation" x="101" y="404">:</text>
+      <text class="value" x="118" y="404">SHROOM, SemEval</text>
+      <text class="heading section" x="0" y="439">&gt; languages</text>
+      <text class="label" x="0" y="467">spoken</text>
+      <text class="punctuation" x="101" y="467">:</text>
+      <text class="value" x="118" y="467">Greek (Native), English (B2),</text>
+      <text class="value" x="118" y="488">French (A2)</text>
+      <text class="heading section" x="0" y="523">&gt; web</text>
+      <text class="label" x="0" y="551">portfolio</text>
+      <text class="punctuation" x="101" y="551">:</text>
+      <text class="value" x="118" y="551">spyroskontakis.github.io</text>
+  </g>
+</svg>
